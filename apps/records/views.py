@@ -155,7 +155,7 @@ def admin_management_view(request):
 
         return redirect('records:admin_management')
 
-    # Pending Encoders (INNER JOIN between encoder and user)
+
     pending_qs = Encoder.objects.select_related('user', 'user__barangay', 'sitio').filter(
         user__type_of_user='encoder',
         user__account_status='pending',
@@ -172,7 +172,7 @@ def admin_management_view(request):
     users_qs = users_qs.order_by('-date_joined')
     sitios = sitios_qs.order_by('name')
 
-    # Separate paginators for the two tables
+    
     pending_paginator = Paginator(pending_qs, 5)
     pending_page = pending_paginator.get_page(request.GET.get('pending_page'))
     pending_elided_range = pending_paginator.get_elided_page_range(pending_page.number, on_each_side=1, on_ends=1)

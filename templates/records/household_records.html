@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600..900;1,600..900&family=Poppins:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f59; overflow-x: hidden; }
+        body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex; color: #184f59; }
         .sidebar { width: 260px; min-width: 260px; background-color: #184f59; color: #fff; padding: 40px 0 35px 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; position: fixed; left: 0; top: 0; bottom: 0; z-index: 100; }
         .sidebar-header { padding: 0 32px 36px 32px; }
         .welcome-label { font-size: 1.15rem; font-weight: 400; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
@@ -25,27 +25,27 @@
         .sidebar-bottom { padding: 0 32px; }
         .logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; }
 
-        .main-content { margin-left: 260px; flex: 1; padding: 35px 50px 45px 50px; display: flex; flex-direction: column; }
-        .top-header { margin-bottom: 25px; }
-        .brand-logo { height: 48px; width: auto; object-fit: contain; }
+        .main-content { margin-left: 260px; flex: 1; height: 100vh; overflow: hidden; padding: 24px 44px 20px 44px; display: flex; flex-direction: column; }
+        .top-header { margin-bottom: 14px; }
+        .brand-logo { height: 44px; width: auto; object-fit: contain; }
 
-        .page-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .page-title { font-family: 'Montserrat', sans-serif; font-size: 1.65rem; font-weight: 800; color: #184f59; }
-        .search-input { width: 240px; height: 38px; border: 1.5px solid #184f59; border-radius: 8px; padding: 0 16px; font-size: 0.9rem; color: #184f59; outline: none; background-color: #fff; }
+        .page-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 16px; flex-wrap: wrap; }
+        .page-title { font-family: 'Montserrat', sans-serif; font-size: 1.55rem; font-weight: 800; color: #184f59; }
+        .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .search-input { width: 220px; height: 38px; border: 1.5px solid #184f59; border-radius: 8px; padding: 0 14px; font-size: 0.9rem; color: #184f59; outline: none; background-color: #fff; }
 
-        .table-wrap { width: 100%; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(24,79,89,0.08); border: 1.5px solid #184f59; margin-bottom: 24px; }
+        .table-wrap { width: 100%; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(24,79,89,0.08); border: 1.5px solid #184f59; margin-bottom: 12px; }
         .records-table { width: 100%; border-collapse: collapse; text-align: center; }
-        .records-table th { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 700; padding: 14px 16px; border-right: 1.5px solid rgba(255,255,255,0.2); }
+        .records-table th { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 700; padding: 11px 14px; border-right: 1.5px solid rgba(255,255,255,0.2); }
         .records-table th:last-child { border-right: none; }
-        .records-table td { height: 48px; padding: 8px 14px; font-size: 0.9rem; color: #222; border-right: 1px solid #d9e3e7; border-bottom: 1px solid #d9e3e7; background-color: #fff; }
+        .records-table td { height: 40px; padding: 6px 12px; font-size: 0.88rem; color: #222; border-right: 1px solid #d9e3e7; border-bottom: 1px solid #d9e3e7; background-color: #fff; }
         .records-table td:last-child { border-right: none; }
         .records-table tbody tr:last-child td { border-bottom: none; }
 
         .table-actions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-        .btn-pill-green { background-color: #82d134; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 800; padding: 6px 18px; border-radius: 8px; border: none; cursor: pointer; }
-        .btn-pill-teal { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 800; padding: 6px 18px; border-radius: 8px; border: none; cursor: pointer; }
-        .bottom-action-row { display: flex; justify-content: flex-end; margin-top: 10px; }
-        .btn-add-record { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 700; padding: 12px 28px; border-radius: 8px; border: none; cursor: pointer; }
+        .btn-pill-green { background-color: #82d134; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 800; padding: 5px 14px; border-radius: 8px; border: none; cursor: pointer; }
+        .btn-pill-teal { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 800; padding: 5px 14px; border-radius: 8px; border: none; cursor: pointer; }
+        .btn-add-record { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 700; height: 38px; padding: 0 18px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap; }
 
         .messages-container { margin-bottom: 16px; }
         .alert { padding: 12px 18px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 8px; }
@@ -81,8 +81,9 @@
         .view-value { font-size: 0.96rem; font-weight: 600; color: #184f59; }
 
         @media (max-width: 768px) {
+            body { height: auto; overflow: auto; }
             .sidebar { position: relative; width: 100%; min-height: auto; }
-            .main-content { margin-left: 0; padding: 24px 20px; }
+            .main-content { margin-left: 0; height: auto; overflow: visible; padding: 24px 20px; }
             .table-wrap { overflow-x: auto; }
             .modal-row-3, .view-grid { grid-template-columns: 1fr; }
         }
@@ -135,9 +136,12 @@
                     <span style="font-size:0.95rem;font-weight:500;opacity:0.75;">({{ assigned_sitio.name }})</span>
                 {% endif %}
             </h1>
-            <form method="GET">
-                <input type="text" name="q" value="{{ q }}" placeholder="Search" class="search-input">
-            </form>
+            <div class="header-controls">
+                <form method="GET">
+                    <input type="text" name="q" value="{{ q }}" placeholder="Search" class="search-input">
+                </form>
+                <button type="button" class="btn-add-record" onclick="openAddHousehold()">+ Household Record</button>
+            </div>
         </div>
 
         <div class="table-wrap">
@@ -194,9 +198,6 @@
             </table>
         </div>
          {% include 'includes/pagination.html' with page_obj=households elided_range=elided_range page_param='page' extra_query=extra_query %}
-        <div class="bottom-action-row">
-            <button type="button" class="btn-add-record" onclick="openAddHousehold()">+ Household Record</button>
-        </div>
     </main>
 
     <!-- Add / Edit Household Floating Modal -->

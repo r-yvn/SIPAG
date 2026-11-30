@@ -102,7 +102,6 @@
     <main class="main-content">
         <header class="top-header">
             <img src="{% static 'images/core/app_logo.png' %}" alt="SIPAG Logo" class="brand-logo">
-            <button type="button" class="btn-add-record" onclick="document.getElementById('sitioModal').classList.add('active')">+ Add Sitio</button>
         </header>
 
         {% if messages %}
@@ -116,6 +115,7 @@
         <!-- Section 1: Pending Encoders (Inner Join User & Encoder) -->
         <div class="section-row">
             <h1 class="section-title">Pending Encoders</h1>
+            <button type="button" class="btn-add-record" onclick="document.getElementById('sitioModal').classList.add('active')">+ Add Sitio</button>
         </div>
         <div class="table-wrap">
             <table class="mgmt-table">

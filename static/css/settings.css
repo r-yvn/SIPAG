@@ -1,7 +1,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
 
-body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f59; overflow-x: hidden; }
+body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex; color: #184f59; }
 
 /* Sidebar */
 .sidebar {
@@ -24,9 +24,9 @@ body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f
 .logout-link:hover { opacity: 0.85; }
 
 /* Main */
-.main-content { margin-left: 260px; flex: 1; padding: 35px 50px 45px 50px; display: flex; flex-direction: column; }
-.top-header { margin-bottom: 25px; }
-.brand-logo { height: 48px; width: auto; object-fit: contain; }
+.main-content { margin-left: 260px; flex: 1; height: 100vh; overflow: hidden; padding: 22px 44px 20px 44px; display: flex; flex-direction: column; }
+.top-header { margin-bottom: 14px; }
+.brand-logo { height: 44px; width: auto; object-fit: contain; }
 
 /* Settings Card */
 .settings-card {
@@ -81,7 +81,7 @@ body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f
 }
 
 /* Tab Panels */
-.tab-panel { display: none; padding: 28px 32px 32px 32px; }
+.tab-panel { display: none; padding: 20px 28px 22px 28px; }
 .tab-panel.active { display: block; }
 
 /* Form Labels */
@@ -219,26 +219,26 @@ body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f
     box-shadow: 0 4px 20px rgba(24,79,89,0.10);
     border: 1.5px solid #d9e3e7;
     max-width: 760px;
-    margin-top: 28px;
+    margin-top: 16px;
 }
 
 .overview-header {
     background-color: #184f59;
-    padding: 18px 32px;
+    padding: 14px 28px;
 }
 
 .overview-title {
     font-family: 'Montserrat', sans-serif;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 800;
     color: #fff;
 }
 
 .overview-body {
-    padding: 24px 32px;
+    padding: 16px 28px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px 32px;
+    gap: 12px 24px;
 }
 
 .overview-item {}
@@ -275,8 +275,9 @@ body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f
 .alert-error { background-color: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
 
 @media (max-width: 768px) {
+    body { height: auto; overflow: auto; }
     .sidebar { position: relative; width: 100%; min-height: auto; height: auto; }
-    .main-content { margin-left: 0; padding: 24px 20px; }
+    .main-content { margin-left: 0; height: auto; overflow: visible; padding: 24px 20px; }
     .form-row-2 { grid-template-columns: 1fr; }
     .pref-layout { grid-template-columns: 1fr; }
     .overview-body { grid-template-columns: 1fr; }

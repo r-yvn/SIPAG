@@ -8,10 +8,10 @@
 
 body {
     background-color: #faf9f5;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     display: flex;
     color: #184f59;
-    overflow-x: hidden;
 }
 
 /* Fixed Left Sidebar */
@@ -125,18 +125,20 @@ body {
 .main-content {
     margin-left: 260px;
     flex: 1;
-    padding: 35px 50px 45px 50px;
+    height: 100vh;
+    overflow: hidden;
+    padding: 24px 44px 20px 44px;
     display: flex;
     flex-direction: column;
 }
 
 /* Top SIPAG Logo */
 .top-header {
-    margin-bottom: 25px;
+    margin-bottom: 14px;
 }
 
 .brand-logo {
-    height: 48px;
+    height: 44px;
     width: auto;
     object-fit: contain;
 }
@@ -154,8 +156,8 @@ body {
 /* Admin Two-Column Layout */
 .admin-dashboard-layout {
     display: grid;
-    grid-template-columns: 1fr 260px;
-    gap: 40px;
+    grid-template-columns: 1fr 220px;
+    gap: 32px;
     align-items: start;
 }
 
@@ -179,9 +181,9 @@ body {
     background-color: #184f59;
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    padding: 14px 16px;
+    padding: 11px 14px;
     border-right: 1.5px solid rgba(255, 255, 255, 0.2);
     letter-spacing: -0.2px;
 }
@@ -191,9 +193,9 @@ body {
 }
 
 .actions-table td {
-    height: 48px;
-    padding: 10px 14px;
-    font-size: 0.9rem;
+    height: 40px;
+    padding: 6px 12px;
+    font-size: 0.88rem;
     color: #222222;
     border-right: 1px solid #d9e3e7;
     border-bottom: 1px solid #d9e3e7;
@@ -212,22 +214,24 @@ body {
     background-color: #f7fafc;
 }
 
-/* Right Column: 4 Stat Cards */
+/* Admin Statistics Cards */
 .admin-stat-column {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
     width: 100%;
 }
 
 .admin-stat-card {
     background-color: #a3e765;
     border-radius: 18px;
-    padding: 16px 22px;
+    padding: 14px 16px;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 112px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 98px;
     box-shadow: 0 4px 12px rgba(163, 231, 101, 0.2);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -237,32 +241,32 @@ body {
     box-shadow: 0 6px 16px rgba(163, 231, 101, 0.35);
 }
 
+.stat-icon {
+    height: 68px;
+    width: 68px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.stat-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
 .stat-card-title {
     font-family: 'Poppins', sans-serif;
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #184f59;
-    text-align: center;
-    margin-bottom: 6px;
-}
-
-.stat-card-body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-.stat-icon {
-    height: 40px;
-    width: auto;
-    max-width: 48px;
-    object-fit: contain;
+    margin-bottom: 2px;
+    white-space: nowrap;
 }
 
 .stat-number {
     font-family: 'Montserrat', sans-serif;
-    font-size: 2.2rem;
+    font-size: 2.6rem;
     font-weight: 800;
     color: #184f59;
     line-height: 1;
@@ -270,6 +274,14 @@ body {
 
 /* Responsive */
 @media (max-width: 1100px) {
+    body {
+        height: auto;
+        overflow: auto;
+    }
+    .main-content {
+        height: auto;
+        overflow: visible;
+    }
     .admin-dashboard-layout {
         grid-template-columns: 1fr;
     }

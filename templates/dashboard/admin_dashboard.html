@@ -135,40 +135,36 @@
             <div class="admin-stat-column">
                 <!-- 1. Active Users -->
                 <div class="admin-stat-card">
-                    <div class="stat-card-title">Active Users</div>
-                    <div class="stat-card-body">
-                        <!-- Laptop Icon matching dark teal -->
-                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#184f59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                            <line x1="1" y1="20" x2="23" y2="20"/>
-                        </svg>
+                    <img src="{% static 'images/home/active_user_logo.png' %}" alt="Active Users" class="stat-icon">
+                    <div class="stat-card-info">
+                        <div class="stat-card-title">Active Users</div>
                         <div class="stat-number">{{ active_users }}</div>
                     </div>
                 </div>
 
                 <!-- 2. Total Sitios -->
                 <div class="admin-stat-card">
-                    <div class="stat-card-title">Total Sitios</div>
-                    <div class="stat-card-body">
-                        <img src="{% static 'images/home/sitio_logo.png' %}" alt="Sitios" class="stat-icon">
+                    <img src="{% static 'images/home/sitio_logo.png' %}" alt="Total Sitios" class="stat-icon">
+                    <div class="stat-card-info">
+                        <div class="stat-card-title">Total Sitios</div>
                         <div class="stat-number">{{ total_sitios }}</div>
                     </div>
                 </div>
 
                 <!-- 3. Households -->
                 <div class="admin-stat-card">
-                    <div class="stat-card-title">Households</div>
-                    <div class="stat-card-body">
-                        <img src="{% static 'images/home/household_logo.png' %}" alt="Households" class="stat-icon">
+                    <img src="{% static 'images/home/household_logo.png' %}" alt="Households" class="stat-icon">
+                    <div class="stat-card-info">
+                        <div class="stat-card-title">Households</div>
                         <div class="stat-number">{{ total_households }}</div>
                     </div>
                 </div>
 
                 <!-- 4. Population -->
                 <div class="admin-stat-card">
-                    <div class="stat-card-title">Population</div>
-                    <div class="stat-card-body">
-                        <img src="{% static 'images/home/population_logo.png' %}" alt="Population" class="stat-icon">
+                    <img src="{% static 'images/home/population_logo.png' %}" alt="Population" class="stat-icon">
+                    <div class="stat-card-info">
+                        <div class="stat-card-title">Population</div>
                         <div class="stat-number">{{ total_population }}</div>
                     </div>
                 </div>

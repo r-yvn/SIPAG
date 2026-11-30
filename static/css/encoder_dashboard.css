@@ -8,10 +8,10 @@
 
 body {
     background-color: #faf9f5;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     display: flex;
     color: #184f59;
-    overflow-x: hidden;
 }
 
 /* Fixed Left Sidebar */
@@ -125,18 +125,20 @@ body {
 .main-content {
     margin-left: 260px;
     flex: 1;
-    padding: 35px 50px 45px 50px;
+    height: 100vh;
+    overflow: hidden;
+    padding: 24px 44px 20px 44px;
     display: flex;
     flex-direction: column;
 }
 
 /* Top SIPAG Logo */
 .top-header {
-    margin-bottom: 25px;
+    margin-bottom: 16px;
 }
 
 .brand-logo {
-    height: 48px;
+    height: 44px;
     width: auto;
     object-fit: contain;
 }
@@ -144,7 +146,7 @@ body {
 /* Dashboard Split Layout */
 .dashboard-layout {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: auto 1fr;
     gap: 40px;
     align-items: start;
 }
@@ -152,18 +154,20 @@ body {
 /* Stat Cards Grid (2 cols x 4 rows) */
 .stat-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 20px;
+    grid-template-columns: repeat(2, 220px);
+    gap: 14px 18px;
 }
 
 .stat-card {
     background-color: #a3e765;
     border-radius: 18px;
-    padding: 14px 20px;
+    padding: 12px 16px;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 104px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 86px;
     box-shadow: 0 4px 12px rgba(163, 231, 101, 0.2);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -173,32 +177,32 @@ body {
     box-shadow: 0 6px 16px rgba(163, 231, 101, 0.35);
 }
 
+.card-icon {
+    height: 54px;
+    width: 54px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
 .card-label {
     font-family: 'Poppins', sans-serif;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: #184f59;
-    text-align: center;
-    margin-bottom: 6px;
-}
-
-.card-body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-}
-
-.card-icon {
-    height: 38px;
-    width: auto;
-    max-width: 48px;
-    object-fit: contain;
+    line-height: 1.2;
+    margin-bottom: 2px;
 }
 
 .card-value {
     font-family: 'Montserrat', sans-serif;
-    font-size: 2.1rem;
+    font-size: 2.6rem;
     font-weight: 800;
     color: #184f59;
     line-height: 1;
@@ -342,6 +346,14 @@ body {
 
 /* Responsive */
 @media (max-width: 1180px) {
+    body {
+        height: auto;
+        overflow: auto;
+    }
+    .main-content {
+        height: auto;
+        overflow: visible;
+    }
     .dashboard-layout {
         grid-template-columns: 1fr;
     }
