@@ -13,7 +13,7 @@
         body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f59; overflow-x: hidden; }
         .sidebar { width: 260px; min-width: 260px; background-color: #184f59; color: #fff; padding: 40px 0 35px 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; position: fixed; left: 0; top: 0; bottom: 0; z-index: 100; }
         .sidebar-header { padding: 0 32px 36px 32px; }
-        .welcome-label { font-size: 1.15rem; font-weight: 400; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
+        .welcome-label { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
         .user-name { font-family: 'Montserrat', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 4px; letter-spacing: -0.3px; }
         .user-role { font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.82); }
         .nav-menu { list-style: none; display: flex; flex-direction: column; width: 100%; }
@@ -23,7 +23,8 @@
         .nav-link.active { background-color: rgba(0,0,0,0.22); font-weight: 700; }
         .nav-icon { width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); }
         .sidebar-bottom { padding: 0 32px; }
-        .logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; }
+        .logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; transition: opacity 0.2s ease, transform 0.2s ease; }
+        .logout-link:hover { opacity: 0.85; transform: translateX(5px); }
 
         .main-content { margin-left: 260px; flex: 1; padding: 35px 50px 45px 50px; display: flex; flex-direction: column; }
         .top-header { margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
@@ -80,9 +81,9 @@
     <aside class="sidebar">
         <div>
             <div class="sidebar-header">
-                <p class="welcome-label">Welcome,</p>
+                <p class="welcome-label">{% if request.user.type_of_user %}{{ request.user.type_of_user|title }}{% else %}Admin{% endif %}</p>
                 <h2 class="user-name">{{ request.user.first_name|default:request.user.username }} {{ request.user.last_name }}</h2>
-                <p class="user-role">Admin</p>
+                <p class="user-role">{{ request.user.barangay.name|default:"—" }}</p>
             </div>
             <nav>
                 <ul class="nav-menu">

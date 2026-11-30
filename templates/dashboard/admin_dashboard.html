@@ -18,9 +18,9 @@
     <aside class="sidebar">
         <div>
             <div class="sidebar-header">
-                <p class="welcome-label">Welcome,</p>
+                <p class="welcome-label">{% if request.user.type_of_user %}{{ request.user.type_of_user|title }}{% else %}Admin{% endif %}</p>
                 <h2 class="user-name">{{ request.user.first_name|default:request.user.username }} {{ request.user.last_name }}</h2>
-                <p class="user-role">{% if request.user.type_of_user %}{{ request.user.type_of_user|title }}{% else %}Admin{% endif %}</p>
+                <p class="user-role">{{ request.user.barangay.name|default:"—" }}</p>
             </div>
 
             <nav>

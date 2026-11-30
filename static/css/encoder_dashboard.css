@@ -38,8 +38,8 @@ body {
 
 .welcome-label {
     font-size: 1.15rem;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.9);
+    font-weight: 700;
+    color: #ffffff;
     margin-bottom: 4px;
 }
 
@@ -117,8 +117,9 @@ body {
 }
 
 .logout-link:hover {
+    background-color: rgba(0, 0, 0, 0.12);
     opacity: 0.85;
-    transform: translateX(3px);
+    transform: translateX(5px);
 }
 
 /* Main Workspace Container */

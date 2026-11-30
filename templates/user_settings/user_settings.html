@@ -17,9 +17,9 @@
     <aside class="sidebar">
         <div>
             <div class="sidebar-header">
-                <p class="welcome-label">Welcome,</p>
+                <p class="welcome-label">{% if is_admin %}Admin{% else %}Encoder{% endif %}</p>
                 <h2 class="user-name">{{ user_profile.first_name|default:user_profile.username }} {{ user_profile.last_name }}</h2>
-                <p class="user-role">{% if is_admin %}Admin{% else %}Encoder{% endif %}</p>
+                <p class="user-role">{{ user_profile.barangay.name|default:"—" }}</p>
             </div>
             <nav>
                 <ul class="nav-menu">
@@ -80,7 +80,8 @@
         </div>
         {% endif %}
 
-        <!-- Settings Card -->
+        <!-- Settings Card Centered -->
+        <div class="settings-wrapper">
         <div class="settings-card">
             <div class="settings-card-header">
                 <h1 class="settings-card-title">Settings</h1>
@@ -176,46 +177,6 @@
                 </form>
             </div>
         </div>
-
-        <!-- Account Overview Card -->
-        <div class="overview-card">
-            <div class="overview-header">
-                <h2 class="overview-title">Account Overview</h2>
-            </div>
-            <div class="overview-body">
-                <div class="overview-item">
-                    <div class="overview-key">Full Name</div>
-                    <div class="overview-val">{{ user_profile.first_name }} {{ user_profile.last_name }}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Username</div>
-                    <div class="overview-val">{{ user_profile.username }}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Email</div>
-                    <div class="overview-val">{{ user_profile.email|default:"—" }}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Contact Number</div>
-                    <div class="overview-val">{{ user_profile.contact_number|default:"—" }}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Role</div>
-                    <div class="overview-val">{% if is_admin %}Admin{% else %}Encoder{% endif %}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Account Status</div>
-                    <div class="overview-val">{% if user_profile.is_active %}Active{% else %}Inactive{% endif %}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Member Since</div>
-                    <div class="overview-val">{{ user_profile.date_joined|date:"F d, Y" }}</div>
-                </div>
-                <div class="overview-item">
-                    <div class="overview-key">Barangay</div>
-                    <div class="overview-val">{{ user_profile.barangay.name|default:"—" }}</div>
-                </div>
-            </div>
         </div>
     </main>
 

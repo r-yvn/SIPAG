@@ -10,7 +10,7 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
     min-height: 100vh; position: fixed; left: 0; top: 0; bottom: 0; z-index: 100;
 }
 .sidebar-header { padding: 0 32px 36px 32px; }
-.welcome-label { font-size: 1.1rem; font-weight: 400; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
+.welcome-label { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
 .user-name { font-family: 'Montserrat', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 4px; letter-spacing: -0.3px; }
 .user-role { font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.82); }
 .nav-menu { list-style: none; display: flex; flex-direction: column; width: 100%; }
@@ -20,22 +20,33 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .nav-link.active { background-color: rgba(0,0,0,0.22); font-weight: 700; }
 .nav-icon { width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); }
 .sidebar-bottom { padding: 0 32px; }
-.logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; transition: opacity 0.2s ease; }
-.logout-link:hover { opacity: 0.85; }
+.logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; transition: opacity 0.2s ease, transform 0.2s ease; }
+.logout-link:hover { opacity: 0.85; transform: translateX(5px); }
 
 /* Main */
-.main-content { margin-left: 260px; flex: 1; height: 100vh; overflow: hidden; padding: 22px 44px 20px 44px; display: flex; flex-direction: column; }
+.main-content { margin-left: 260px; flex: 1; height: 100vh; overflow: hidden; padding: 26px 44px 24px 44px; display: flex; flex-direction: column; }
 .top-header { margin-bottom: 14px; }
 .brand-logo { height: 44px; width: auto; object-fit: contain; }
 
 /* Settings Card */
+.settings-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .settings-card {
     background-color: #fff;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(24,79,89,0.10);
-    border: 1.5px solid #d9e3e7;
-    max-width: 760px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+    border: none;
+    width: 100%;
+    max-width: 720px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
 }
 
 .settings-card-header {
@@ -81,8 +92,9 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 }
 
 /* Tab Panels */
-.tab-panel { display: none; padding: 20px 28px 22px 28px; }
-.tab-panel.active { display: block; }
+.tab-panel { display: none; padding: 24px 36px 28px 36px; flex: 1; flex-direction: column; }
+.tab-panel.active { display: flex; }
+.tab-panel form { flex: 1; display: flex; flex-direction: column; }
 
 /* Form Labels */
 .field-label {
@@ -192,7 +204,8 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .save-row {
     display: flex;
     justify-content: flex-end;
-    margin-top: 24px;
+    margin-top: auto;
+    padding-top: 24px;
 }
 
 .btn-save {

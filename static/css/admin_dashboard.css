@@ -38,9 +38,10 @@ body {
 
 .welcome-label {
     font-size: 1.15rem;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.9);
+    font-weight: 700;
+    color: #ffffff;
     margin-bottom: 4px;
+    align-content: center;
 }
 
 .user-name {
@@ -51,6 +52,7 @@ body {
     line-height: 1.2;
     margin-bottom: 4px;
     letter-spacing: -0.3px;
+    align-content: center;
 }
 
 .user-role {
@@ -58,6 +60,7 @@ body {
     font-style: italic;
     color: rgba(255, 255, 255, 0.82);
     font-weight: 400;
+    align-content: center;
 }
 
 /* Navigation Links */
@@ -117,8 +120,9 @@ body {
 }
 
 .logout-link:hover {
+    background-color: rgba(0, 0, 0, 0.12);
     opacity: 0.85;
-    transform: translateX(3px);
+    transform: translateX(5px);
 }
 
 /* Main Workspace Container */
