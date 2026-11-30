@@ -137,5 +137,5 @@ def home_view(request):
     }
 
     if is_admin:
-        return render(request, 'dashboard/admin_dashboard.html', context)
-    return render(request, 'dashboard/encoder_dashboard.html', context)
+        return render(request, 'home/admin_dashboard.html', context)
+    return render(request, 'home/encoder_dashboard.html', context)

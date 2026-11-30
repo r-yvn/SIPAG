@@ -8,72 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600..900;1,600..900&family=Poppins:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f59; overflow-x: hidden; }
-        .sidebar { width: 260px; min-width: 260px; background-color: #184f59; color: #fff; padding: 40px 0 35px 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; position: fixed; left: 0; top: 0; bottom: 0; z-index: 100; }
-        .sidebar-header { padding: 0 32px 36px 32px; }
-        .welcome-label { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
-        .user-name { font-family: 'Montserrat', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 4px; letter-spacing: -0.3px; }
-        .user-role { font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.82); }
-        .nav-menu { list-style: none; display: flex; flex-direction: column; width: 100%; }
-        .nav-item { width: 100%; }
-        .nav-link { display: flex; align-items: center; gap: 16px; padding: 14px 32px; color: #fff; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background-color 0.15s ease, padding-left 0.15s ease; }
-        .nav-link:hover { background-color: rgba(0,0,0,0.12); padding-left: 36px; }
-        .nav-link.active { background-color: rgba(0,0,0,0.22); font-weight: 700; }
-        .nav-icon { width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); }
-        .sidebar-bottom { padding: 0 32px; }
-        .logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; transition: opacity 0.2s ease, transform 0.2s ease; }
-        .logout-link:hover { opacity: 0.85; transform: translateX(5px); }
-
-        .main-content { margin-left: 260px; flex: 1; padding: 35px 50px 45px 50px; display: flex; flex-direction: column; }
-        .top-header { margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
-        .brand-logo { height: 48px; width: auto; object-fit: contain; }
-        .section-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .section-title { font-family: 'Montserrat', sans-serif; font-size: 1.65rem; font-weight: 800; color: #184f59; letter-spacing: -0.3px; }
-        .section-title.second-section { margin-top: 36px; margin-bottom: 16px; }
-
-        .table-wrap { width: 100%; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(24,79,89,0.08); border: 1.5px solid #184f59; }
-        .mgmt-table { width: 100%; border-collapse: collapse; text-align: center; }
-        .mgmt-table th { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 700; padding: 14px 16px; border-right: 1.5px solid rgba(255,255,255,0.2); }
-        .mgmt-table th:last-child { border-right: none; }
-        .mgmt-table td { height: 50px; padding: 8px 14px; font-size: 0.9rem; color: #222; border-right: 1px solid #d9e3e7; border-bottom: 1px solid #d9e3e7; background-color: #fff; }
-        .mgmt-table td:last-child { border-right: none; }
-        .mgmt-table tbody tr:last-child td { border-bottom: none; }
-
-        .inline-select { height: 36px; border: 1.5px solid #184f59; border-radius: 8px; padding: 0 10px; font-size: 0.85rem; color: #184f59; min-width: 150px; }
-        .table-actions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-        .btn-pill-green { background-color: #82d134; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 800; padding: 7px 18px; border-radius: 8px; border: none; cursor: pointer; }
-        .btn-pill-teal { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 800; padding: 7px 18px; border-radius: 8px; border: none; cursor: pointer; }
-        .btn-add-record { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; }
-
-        .status-badge { font-weight: 700; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; display: inline-block; }
-        .status-active { background: #eaf8dd; color: #2e6616; }
-        .status-inactive, .status-suspended { background: #fde8e8; color: #9b1c1c; }
-
-        .messages-container { margin-bottom: 20px; }
-        .alert { padding: 12px 18px; border-radius: 8px; font-size: 0.92rem; margin-bottom: 10px; font-weight: 500; }
-        .alert-success { background-color: #eaf8dd; color: #2e6616; border: 1px solid #c4ebb0; }
-        .alert-warning, .alert-error { background-color: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
-        .alert-info { background-color: #e8f4f8; color: #184f59; border: 1px solid #b3d7e2; }
-
-        /* Modals */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(2px); z-index: 999; display: none; align-items: center; justify-content: center; }
-        .modal-overlay.active { display: flex; }
-        .modal-card { background: #fff; border-radius: 24px; padding: 36px 40px; width: 92%; max-width: 500px; position: relative; box-shadow: 0 16px 45px rgba(0,0,0,0.25); }
-        .modal-close { position: absolute; top: 18px; right: 24px; background: none; border: none; font-size: 1.8rem; color: #184f59; cursor: pointer; }
-        .modal-title { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: 24px; }
-        .form-field { margin-bottom: 16px; }
-        .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-        .modal-input { width: 100%; height: 46px; border: 1.5px solid #184f59; border-radius: 10px; padding: 0 14px; font-size: 0.92rem; outline: none; }
-        .modal-btn-submit { width: 100%; background: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; border-radius: 10px; padding: 13px; border: none; cursor: pointer; margin-top: 8px; }
-
-        @media (max-width: 768px) {
-            .sidebar { position: relative; width: 100%; min-height: auto; }
-            .main-content { margin-left: 0; padding: 24px 20px; }
-            .table-wrap { overflow-x: auto; }
-        }
-    </style>
+     <link rel="stylesheet" href="{% static 'css/admin_management.css' %}">
     {% include 'includes/theme_styles.html' %}
 </head>
 <body data-theme="{{ user_skin|default:'default' }}">
