@@ -173,8 +173,8 @@
                                         data-street="{{ h.street|default:'—' }}"
                                         data-sitio="{{ h.sitio.name|default:'—' }}"
                                         data-head="{% if h.head_of_household %}{{ h.head_of_household.first_name }} {{ h.head_of_household.last_name }}{% else %}None assigned{% endif %}"
-                                        data-members='[{% for m in h.household.all %}{"id":{{ m.resident_id }},"name":"{{ m.first_name|escapejs }} {{ m.last_name|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'
-                                        data-head-id="{{ h.head_of_household_id|default:'' }}">
+                                        data-head-id="{{ h.head_of_household_id|default:'' }}"
+                                        data-members='[{% for m in h.household.all %}{"id":{{ m.resident_id }},"name":"{{ m.first_name|escapejs }} {{ m.last_name|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]'>
                                         View Record
                                     </button>
                                     <button type="button" class="btn-pill-teal"
@@ -402,7 +402,7 @@
             document.getElementById('vh_head').textContent = btn.dataset.head;
             const ul = document.getElementById('vh_members');
             ul.innerHTML = '';
-            
+            const members = JSON.parse(btn.dataset.members || '[]');
             const headId = btn.dataset.headId;
             members.forEach(m => {
                 const li = document.createElement('li');
@@ -411,16 +411,8 @@
                     : m.name;
                 ul.appendChild(li);
             });
-
-            const members = JSON.parse(btn.dataset.members || '[]');
             if (members.length === 0) {
                 ul.innerHTML = '<li style="color:#8c9fa3;font-style:italic;">No residents currently assigned.</li>';
-            } else {
-                members.forEach(m => {
-                    const li = document.createElement('li');
-                    li.textContent = m.name;
-                    ul.appendChild(li);
-                });
             }
             document.getElementById('viewHouseholdModal').classList.add('active');
         }
