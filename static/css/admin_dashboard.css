@@ -120,7 +120,6 @@ body {
 }
 
 .logout-link:hover {
-    background-color: rgba(0, 0, 0, 0.12);
     opacity: 0.85;
     transform: translateX(5px);
 }
