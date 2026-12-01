@@ -2,7 +2,6 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
-from apps.profiles.models import Profile
 from .models import UserSettings
 
 User = get_user_model()
@@ -38,12 +37,7 @@ def users_settings_view(request):
                 user.contact_number = contact_number
             user.save()
 
-            profile = Profile.objects.filter(user=user).first()
-            if profile:
-                profile.full_name = f"{user.first_name} {user.last_name}".strip()
-                profile.save()
-
-            messages.success(request, 'Profile details updated successfully!')
+            messages.success(request, 'User details updated successfully!')
 
         elif tab == 'password':
             new_password = request.POST.get('new_password', '')

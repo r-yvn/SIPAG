@@ -50,7 +50,6 @@ INSTALLED_APPS = [
     #Feature apps
     'apps.login',
     'apps.register',
-    'apps.profiles',
     'apps.home',
     'apps.user_settings',
     'apps.core',

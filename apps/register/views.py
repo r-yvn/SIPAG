@@ -1,5 +1,4 @@
 from apps.core.models import Barangay
-from apps.profiles.models import Profile
 from apps.user_settings.models import UserSettings
 from django.contrib import messages
 from django.shortcuts import redirect, render
@@ -59,13 +58,6 @@ def register_view(request):
 
         # Create Encoder row with sitio=None for the Admin Management inner join
         Encoder.objects.create(user=user, sitio=None)
-
-        Profile.objects.create(
-            user=user,
-            full_name=complete_name,
-            bio='',
-            profile_image=''
-        )
 
         UserSettings.objects.create(
             user=user,
