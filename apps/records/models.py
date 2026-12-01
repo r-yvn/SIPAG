@@ -33,8 +33,7 @@ class ResidentRecord(models.Model):
     updated_by = models.ForeignKey(User, on_delete=models.RESTRICT, null=True, related_name='updated_residents', db_column='updated_by')
     household = models.ForeignKey(HouseholdRecord, on_delete=models.SET_NULL, null=True, blank=True, related_name='household', db_column='household_id')
     sitio = models.ForeignKey(Sitio, on_delete=models.SET_NULL, null=True, blank=True, related_name='residents', db_column='sitio_id')
-    significant_other = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='partner', db_column='significant_other_id')
-
+    
     SEX = [('male', 'Male'), ('female', 'Female')]
     CIVIL_STATUS = [
         ('single', 'Single'),
