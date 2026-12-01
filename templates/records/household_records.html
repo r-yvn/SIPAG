@@ -60,6 +60,12 @@
             <div class="header-controls">
                 <form method="GET">
                     <input type="text" name="q" value="{{ q }}" placeholder="Search" class="search-input">
+                    <select form="accept-form-{{ enc.user.pk }}" name="sitio_id" class="filter-select" onchange="this.form.submit()" {% if not is_admin %}disabled{% endif %}>
+                        <option value="" disabled selected>Filter: All</option>
+                        {% for s in sitios %}
+                            <option value="{{ s.pk }}">{{ s.name }}</option>
+                        {% endfor %}
+                    </select>
                 </form>
                 <button type="button" class="btn-add-record" onclick="openAddHousehold()">+ Household Record</button>
             </div>

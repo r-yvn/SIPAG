@@ -3,7 +3,6 @@
 
 body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex; color: #184f59; }
 
-/* Sidebar */
 .sidebar {
     width: 260px; min-width: 260px; background-color: #184f59; color: #fff;
     padding: 40px 0 35px 0; display: flex; flex-direction: column; justify-content: space-between;
@@ -23,12 +22,10 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .logout-link { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-size: 0.98rem; font-weight: 600; transition: opacity 0.2s ease, transform 0.2s ease; }
 .logout-link:hover { opacity: 0.85; transform: translateX(5px); }
 
-/* Main */
 .main-content { margin-left: 260px; flex: 1; height: 100vh; overflow: hidden; padding: 26px 44px 24px 44px; display: flex; flex-direction: column; }
 .top-header { margin-bottom: 14px; }
 .brand-logo { height: 44px; width: auto; object-fit: contain; }
 
-/* Settings Card */
 .settings-wrapper {
     flex: 1;
     display: flex;
@@ -62,7 +59,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
     letter-spacing: -0.2px;
 }
 
-/* Tabs */
 .settings-tabs {
     display: flex;
     gap: 32px;
@@ -91,12 +87,10 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
     border-bottom-color: #184f59;
 }
 
-/* Tab Panels */
 .tab-panel { display: none; padding: 24px 36px 28px 36px; flex: 1; flex-direction: column; }
 .tab-panel.active { display: flex; }
 .tab-panel form { flex: 1; display: flex; flex-direction: column; }
 
-/* Form Labels */
 .field-label {
     font-size: 0.82rem;
     font-weight: 600;
@@ -129,7 +123,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .settings-input::placeholder { color: #8c9fa3; font-style: italic; }
 .settings-input:focus { box-shadow: 0 0 0 3px rgba(24,79,89,0.15); }
 
-/* Password warning */
 .pw-warning {
     font-size: 0.88rem;
     color: #e53e3e;
@@ -137,7 +130,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
     margin-top: 10px;
 }
 
-/* Preference */
 .pref-section-label {
     font-size: 0.82rem;
     font-weight: 600;
@@ -224,54 +216,7 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 
 .btn-save:hover { background-color: #133f47; transform: translateY(-1px); }
 
-/* Account Overview Card */
-.overview-card {
-    background-color: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(24,79,89,0.10);
-    border: 1.5px solid #d9e3e7;
-    max-width: 760px;
-    margin-top: 16px;
-}
 
-.overview-header {
-    background-color: #184f59;
-    padding: 14px 28px;
-}
-
-.overview-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #fff;
-}
-
-.overview-body {
-    padding: 16px 28px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 24px;
-}
-
-.overview-item {}
-
-.overview-key {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #8c9fa3;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 4px;
-}
-
-.overview-val {
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: #184f59;
-}
-
-/* Messages */
 .msg-bar {
     margin-bottom: 18px;
     max-width: 760px;
@@ -293,5 +238,4 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
     .main-content { margin-left: 0; height: auto; overflow: visible; padding: 24px 20px; }
     .form-row-2 { grid-template-columns: 1fr; }
     .pref-layout { grid-template-columns: 1fr; }
-    .overview-body { grid-template-columns: 1fr; }
 }
