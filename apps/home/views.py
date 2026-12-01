@@ -1,4 +1,6 @@
+from collections import defaultdict
 from datetime import date, datetime, time, timedelta
+import json
 from urllib.parse import urlencode
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -43,6 +45,26 @@ def get_current_week_range():
         start_dt = timezone.make_aware(start_dt, tz)
         end_dt = timezone.make_aware(end_dt, tz)
     return start_dt, end_dt, week_start_date, week_end_date
+
+
+def _build_calendar_actions_json(user):
+    user_logs_qs = ActivityLog.objects.filter(user=user).select_related('sitio')
+    if user.barangay:
+        user_logs_qs = user_logs_qs.filter(barangay=user.barangay)
+    user_logs_qs = user_logs_qs.order_by('-timestamp')
+
+    actions_by_date = defaultdict(list)
+    for log in user_logs_qs:
+        local_dt = timezone.localtime(log.timestamp) if getattr(settings, 'USE_TZ', False) and timezone.is_aware(log.timestamp) else log.timestamp
+        date_key = local_dt.strftime('%Y-%m-%d')
+        actions_by_date[date_key].append({
+            'time': local_dt.strftime('%I:%M %p'),
+            'action_type': log.action_type,
+            'action_performed': log.action_performed,
+            'sitio': log.sitio.name if log.sitio else '',
+        })
+
+    return json.dumps(dict(actions_by_date))
 
 
 @login_required
@@ -114,6 +136,8 @@ def home_view(request):
     actions_elided_range = paginator.get_elided_page_range(actions_page.number, on_each_side=1, on_ends=1)
     extra_query = urlencode({'action_type': action_type}) if action_type else ''
 
+    calendar_actions_json = _build_calendar_actions_json(user)
+
     context = {
         'total_residents': total_residents,
         'total_population': total_residents,
@@ -133,6 +157,7 @@ def home_view(request):
         'week_start_date': week_start_date,
         'week_end_date': week_end_date,
         'extra_query': extra_query,
+        'calendar_actions_json': calendar_actions_json,
         'user_skin': user_skin,
     }
 

@@ -23,6 +23,8 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .page-title { font-family: 'Montserrat', sans-serif; font-size: 1.55rem; font-weight: 800; color: #184f59; }
 .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .search-input { width: 220px; height: 38px; border: 1.5px solid #184f59; border-radius: 8px; padding: 0 14px; font-size: 0.9rem; color: #184f59; outline: none; background-color: #fff; }
+.filter-select { height: 38px; border: 1.5px solid #184f59; border-radius: 8px; padding: 0 12px; font-size: 0.88rem; font-weight: 600; color: #184f59; background-color: #fff; cursor: pointer; }
+
 
 .table-wrap { width: 100%; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(24,79,89,0.08); border: 1.5px solid #184f59; margin-bottom: 12px; }
 .records-table { width: 100%; border-collapse: collapse; text-align: center; }
@@ -42,7 +44,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .alert-success { background-color: #eaf8dd; color: #2e6616; border: 1px solid #c4ebb0; }
 .alert-warning, .alert-error { background-color: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
 
-/* Modals */
 .modal-overlay { position: fixed; inset: 0; background-color: rgba(0,0,0,0.45); backdrop-filter: blur(2px); z-index: 999; display: none; align-items: center; justify-content: center; }
 .modal-overlay.active { display: flex; }
 .modal-card { background-color: #fff; border-radius: 28px; padding: 38px 44px; width: 92%; max-width: 740px; max-height: 92vh; overflow-y: auto; box-shadow: 0 16px 45px rgba(0,0,0,0.25); position: relative; }
@@ -57,7 +58,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .modal-actions { display: flex; justify-content: center; margin-top: 22px; }
 .modal-btn-submit { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; border-radius: 10px; padding: 12px 40px; border: none; cursor: pointer; }
 
-/* Resident Picker */
 .picker-box { border: 1.5px solid #d9e3e7; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
 .picker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
 .picker-list { max-height: 160px; overflow-y: auto; border-top: 1px solid #eef2f4; padding-top: 8px; }

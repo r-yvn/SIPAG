@@ -18,7 +18,7 @@
             <div class="sidebar-header">
                 <p class="welcome-label">{% if is_admin %}Admin{% else %}Encoder{% endif %}</p>
                 <h2 class="user-name">{{ request.user.first_name|default:request.user.username }} {{ request.user.last_name }}</h2>
-                <p class="user-role">{{ request.user.barangay.name|default:"—" }}</p>
+                <p class="user-role">{{ request.user.barangay.name|default:"—" }}{% if assigned_sitio %}, {{ assigned_sitio.name }}{% elif request.user.encoders.first.sitio %}, {{ request.user.encoders.first.sitio.name }}{% endif %}</p>
             </div>
             <nav>
                 <ul class="nav-menu">
@@ -53,9 +53,6 @@
         <div class="page-header-row">
             <h1 class="page-title">
                 Resident Records
-                {% if not is_admin and assigned_sitio %}
-                    <span style="font-size:0.95rem;font-weight:500;opacity:0.75;">({{ assigned_sitio.name }})</span>
-                {% endif %}
             </h1>
             <div class="header-controls">
                 <form method="GET" class="search-filter-bar">

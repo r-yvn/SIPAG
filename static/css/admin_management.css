@@ -47,7 +47,6 @@ body { background-color: #faf9f5; min-height: 100vh; display: flex; color: #184f
 .alert-warning, .alert-error { background-color: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
 .alert-info { background-color: #e8f4f8; color: #184f59; border: 1px solid #b3d7e2; }
 
-/* Modals */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(2px); z-index: 999; display: none; align-items: center; justify-content: center; }
 .modal-overlay.active { display: flex; }
 .modal-card { background: #fff; border-radius: 24px; padding: 36px 40px; width: 92%; max-width: 500px; position: relative; box-shadow: 0 16px 45px rgba(0,0,0,0.25); }

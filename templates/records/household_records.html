@@ -18,7 +18,7 @@
             <div class="sidebar-header">
                 <p class="welcome-label">{% if is_admin %}Admin{% else %}Encoder{% endif %}</p>
                 <h2 class="user-name">{{ request.user.first_name|default:request.user.username }} {{ request.user.last_name }}</h2>
-                <p class="user-role">{{ request.user.barangay.name|default:"—" }}</p>
+                <p class="user-role">{{ request.user.barangay.name|default:"—" }}{% if assigned_sitio %}, {{ assigned_sitio.name }}{% elif request.user.encoders.first.sitio %}, {{ request.user.encoders.first.sitio.name }}{% endif %}</p>
             </div>
             <nav>
                 <ul class="nav-menu">
@@ -53,19 +53,18 @@
         <div class="page-header-row">
             <h1 class="page-title">
                 Household Records
-                {% if not is_admin and assigned_sitio %}
-                    <span style="font-size:0.95rem;font-weight:500;opacity:0.75;">({{ assigned_sitio.name }})</span>
-                {% endif %}
             </h1>
             <div class="header-controls">
-                <form method="GET">
+                <form method="GET" style="display:flex; gap:10px; align-items:center;">
                     <input type="text" name="q" value="{{ q }}" placeholder="Search" class="search-input">
-                    <select form="accept-form-{{ enc.user.pk }}" name="sitio_id" class="filter-select" onchange="this.form.submit()" {% if not is_admin %}disabled{% endif %}>
-                        <option value="" disabled selected>Filter: All</option>
-                        {% for s in sitios %}
-                            <option value="{{ s.pk }}">{{ s.name }}</option>
-                        {% endfor %}
-                    </select>
+                    {% if is_admin %}
+                        <select name="q" class="filter-select" onchange="this.form.submit()">
+                            <option value="">Filter: All</option>
+                            {% for s in sitios %}
+                                <option value="{{ s.name }}" {% if q == s.name %}selected{% endif %}>{{ s.name }}</option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
                 </form>
                 <button type="button" class="btn-add-record" onclick="openAddHousehold()">+ Household Record</button>
             </div>
@@ -118,7 +117,7 @@
                         </tr>
                     {% empty %}
                         <tr>
-                            <td colspan="5" style="color: #8c9fa3; font-style: italic;">No household records found.</td>
+                            <td colspan="6" style="color: #8c9fa3; font-style: italic;">No household records found.</td>
                         </tr>
                     {% endfor %}
                 </tbody>
@@ -334,7 +333,7 @@
                 const li = document.createElement('li');
                 li.innerHTML = String(m.id) === String(headId)
                     ? `<strong>${m.name}</strong> <span style="font-size:0.78rem;background:#eaf8dd;color:#2e6616;padding:2px 8px;border-radius:10px;font-weight:700;">Head</span>`
-                    : m.name;g
+                    : m.name;
                 ul.appendChild(li);
             });
             if (members.length === 0) {

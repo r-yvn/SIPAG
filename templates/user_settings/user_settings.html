@@ -19,7 +19,7 @@
             <div class="sidebar-header">
                 <p class="welcome-label">{% if is_admin %}Admin{% else %}Encoder{% endif %}</p>
                 <h2 class="user-name">{{ user_profile.first_name|default:user_profile.username }} {{ user_profile.last_name }}</h2>
-                <p class="user-role">{{ user_profile.barangay.name|default:"—" }}</p>
+                <p class="user-role">{{ request.user.barangay.name|default:"—" }}{% if assigned_sitio %}, {{ assigned_sitio.name }}{% elif request.user.encoders.first.sitio %}, {{ request.user.encoders.first.sitio.name }}{% endif %}</p>
             </div>
             <nav>
                 <ul class="nav-menu">

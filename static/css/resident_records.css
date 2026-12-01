@@ -45,7 +45,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .alert-success { background-color: #eaf8dd; color: #2e6616; border: 1px solid #c4ebb0; }
 .alert-warning, .alert-error { background-color: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
 
-/* Modal */
 .modal-overlay { position: fixed; inset: 0; background-color: rgba(0,0,0,0.45); backdrop-filter: blur(2px); z-index: 999; display: none; align-items: center; justify-content: center; }
 .modal-overlay.active { display: flex; }
 .modal-card { background-color: #fff; border-radius: 28px; padding: 38px 44px; width: 94%; max-width: 840px; max-height: 92vh; overflow-y: auto; box-shadow: 0 16px 45px rgba(0,0,0,0.25); position: relative; }
@@ -62,7 +61,7 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .modal-actions { display: flex; justify-content: center; margin-top: 22px; }
 .modal-btn-submit { background-color: #184f59; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; border-radius: 10px; padding: 12px 40px; border: none; cursor: pointer; }
 
-/* Address Autocomplete Dropdown */
+
 .address-search-box { position: relative; width: 100%; }
 .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1.5px solid #184f59; border-top: none; border-radius: 0 0 10px 10px; z-index: 20; max-height: 180px; overflow-y: auto; display: none; box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
 .autocomplete-item { padding: 10px 14px; font-size: 0.86rem; cursor: pointer; border-bottom: 1px solid #e6eef0; display: flex; justify-content: space-between; align-items: center; }
@@ -70,7 +69,6 @@ body { background-color: #faf9f5; height: 100vh; overflow: hidden; display: flex
 .linked-pill { display: inline-flex; align-items: center; gap: 8px; background: #eaf8dd; color: #2e6616; padding: 4px 12px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; margin-top: 6px; }
 .linked-pill button { background: none; border: none; color: #c81e1e; font-weight: 800; cursor: pointer; }
 
-/* View Grid */
 .view-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
 .view-label { font-size: 0.78rem; color: #8c9fa3; font-weight: 600; text-transform: uppercase; }
 .view-value { font-size: 0.96rem; font-weight: 600; color: #184f59; }

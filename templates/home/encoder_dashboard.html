@@ -5,22 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Encoder Dashboard - SIPAG</title>
-    <!-- Google Fonts: Montserrat & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600..900;1,600..900&family=Poppins:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-    <link rel ="stylesheet" href="{% static 'css/encoder_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/encoder_dashboard.css' %}">
     {% include 'includes/theme_styles.html' %}
 </head>
 <body data-theme="{{ user_skin|default:'default' }}">
 
-    <!-- Fixed Left Sidebar -->
     <aside class="sidebar">
         <div>
             <div class="sidebar-header">
                 <p class="welcome-label">{% if request.user.type_of_user %}{{ request.user.type_of_user|title }}{% else %}Encoder{% endif %}</p>
                 <h2 class="user-name">{{ request.user.first_name|default:request.user.username }} {{ request.user.last_name }}</h2>
-                <p class="user-role">{{ request.user.barangay.name|default:"—" }}</p>
+                <p class="user-role">{{ request.user.barangay.name|default:"—" }}{% if assigned_sitio %}, {{ assigned_sitio.name }}{% elif request.user.encoders.first.sitio %}, {{ request.user.encoders.first.sitio.name }}{% endif %}</p>
             </div>
 
             <nav>
@@ -61,18 +59,22 @@
         </div>
     </aside>
 
-    <!-- Main Workspace -->
     <main class="main-content">
-        <!-- Brand Header -->
         <header class="top-header">
             <img src="{% static 'images/core/app_logo.png' %}" alt="SIPAG Logo" class="brand-logo">
         </header>
 
-        <!-- Dashboard Layout -->
+        <div>
+            <h1 class="section-title" style="margin-bottom:4px;">Dashboard</h1>
+            <p style="font-size:0.86rem;opacity:0.8;">
+                Current Week: {{ week_start_date|date:"M d" }} – {{ week_end_date|date:"M d, Y" }}
+            </p>
+        </div>
+        <br>
+        <br>
+
         <div class="dashboard-layout">
-            <!-- Left Stat Cards (8 cards in 2x4 grid) -->
             <div class="stat-grid">
-                <!-- 1. Households -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/household_logo.png' %}" alt="Households" class="card-icon">
                     <div class="card-info">
@@ -80,8 +82,6 @@
                         <div class="card-value">{{ total_households }}</div>
                     </div>
                 </div>
-
-                <!-- 2. Population -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/population_logo.png' %}" alt="Population" class="card-icon">
                     <div class="card-info">
@@ -89,8 +89,6 @@
                         <div class="card-value">{{ total_population }}</div>
                     </div>
                 </div>
-
-                <!-- 3. Female Population -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/female_logo.png' %}" alt="Female Population" class="card-icon">
                     <div class="card-info">
@@ -98,8 +96,6 @@
                         <div class="card-value">{{ total_female }}</div>
                     </div>
                 </div>
-
-                <!-- 4. Male Population -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/male_logo.png' %}" alt="Male Population" class="card-icon">
                     <div class="card-info">
@@ -107,8 +103,6 @@
                         <div class="card-value">{{ total_male }}</div>
                     </div>
                 </div>
-
-                <!-- 5. People With Disability -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/pwd_logo.png' %}" alt="PWD" class="card-icon">
                     <div class="card-info">
@@ -116,8 +110,6 @@
                         <div class="card-value">{{ total_pwd }}</div>
                     </div>
                 </div>
-
-                <!-- 6. Senior Citizens -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/senior_logo.png' %}" alt="Seniors" class="card-icon">
                     <div class="card-info">
@@ -125,8 +117,6 @@
                         <div class="card-value">{{ total_seniors }}</div>
                     </div>
                 </div>
-
-                <!-- 7. Underage -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/underage_logo.png' %}" alt="Underage" class="card-icon">
                     <div class="card-info">
@@ -134,8 +124,6 @@
                         <div class="card-value">{{ total_underage }}</div>
                     </div>
                 </div>
-
-                <!-- 8. Adults -->
                 <div class="stat-card">
                     <img src="{% static 'images/home/adults_logo.png' %}" alt="Adults" class="card-icon">
                     <div class="card-info">
@@ -145,13 +133,12 @@
                 </div>
             </div>
 
-            <!-- Right Column: Interactive Calendar & Resident Record Action -->
             <div class="right-column">
                 <div class="calendar-card">
                     <div class="calendar-header">
                         <div class="year-badge" id="cal-year">2026</div>
                         <div class="month-container">
-                            <div class="month-name" id="cal-month">NOVEMBER</div>
+                            <div class="month-name" id="cal-month">DECEMBER</div>
                             <div class="month-underline"></div>
                         </div>
                     </div>
@@ -178,41 +165,143 @@
         </div>
     </main>
 
-    <!-- Calendar Generation Script -->
+    <div class="cal-modal-overlay" id="calendarActivityModal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+        <div class="cal-modal-card">
+            <div class="cal-modal-header">
+                <div>
+                    <h2 class="cal-modal-title" id="calModalTitle">Actions</h2>
+                    <p class="cal-modal-subtitle" id="calModalCount">0 actions recorded</p>
+                </div>
+                <button type="button" class="cal-modal-close" id="closeCalendarModal" aria-label="Close modal">&times;</button>
+            </div>
+            <ul id="calendar-activity-list" class="calendar-activity-list"></ul>
+        </div>
+    </div>
+
+    {{ calendar_actions_json|json_script:"calendar-actions-data" }}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            const rawScript = document.getElementById('calendar-actions-data');
+            let actionsByDate = {};
+            if (rawScript && rawScript.textContent) {
+                const parsed = JSON.parse(rawScript.textContent);
+                actionsByDate = typeof parsed === 'string' ? JSON.parse(parsed) : parsed;
+            }
+
             const now = new Date();
             const year = now.getFullYear();
             const monthIndex = now.getMonth();
-            const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+            const monthNames = [
+                "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+                "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+            ];
 
             document.getElementById('cal-year').textContent = year;
             document.getElementById('cal-month').textContent = monthNames[monthIndex];
+
+            const modal = document.getElementById('calendarActivityModal');
+            const closeBtn = document.getElementById('closeCalendarModal');
+
+            function openCalendarModal() {
+                modal.classList.add('active');
+            }
+
+            function closeCalendarModal() {
+                modal.classList.remove('active');
+            }
+
+            closeBtn.addEventListener('click', closeCalendarModal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeCalendarModal();
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeCalendarModal();
+                }
+            });
 
             const firstDay = new Date(year, monthIndex, 1).getDay();
             const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
             const grid = document.getElementById('calendar-cells');
             grid.innerHTML = '';
 
-            // Leading empty cells
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str == null ? '' : String(str);
+                return div.innerHTML;
+            }
+
+            function formatDateKey(y, mIdx, day) {
+                const mm = String(mIdx + 1).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                return `${y}-${mm}-${dd}`;
+            }
+
+            function renderActionsInModal(dateKey, labelText) {
+                const listEl = document.getElementById('calendar-activity-list');
+                const titleEl = document.getElementById('calModalTitle');
+                const countEl = document.getElementById('calModalCount');
+                const dayActions = actionsByDate[dateKey] || [];
+
+                titleEl.textContent = `Actions — ${labelText}`;
+                countEl.textContent = `${dayActions.length} ${dayActions.length === 1 ? 'action' : 'actions'} recorded`;
+                listEl.innerHTML = '';
+
+                if (dayActions.length === 0) {
+                    listEl.innerHTML = '<li class="calendar-activity-item empty-msg">No actions recorded on this date.</li>';
+                } else {
+                    dayActions.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'calendar-activity-item';
+                        const sitioTag = item.sitio ? ` • ${escapeHtml(item.sitio)}` : '';
+                        li.innerHTML = `
+                            <div class="calendar-activity-time">${escapeHtml(item.time)}${sitioTag}</div>
+                            <div class="calendar-activity-desc">${escapeHtml(item.action_performed)}</div>
+                        `;
+                        listEl.appendChild(li);
+                    });
+                }
+
+                openCalendarModal();
+            }
+
+            function selectDayCell(cell, dateKey, dayNumber) {
+                grid.querySelectorAll('.calendar-cell.selected').forEach(el => el.classList.remove('selected'));
+                cell.classList.add('selected');
+                const niceDate = `${monthNames[monthIndex].slice(0, 3)} ${dayNumber}, ${year}`;
+                renderActionsInModal(dateKey, niceDate);
+            }
+
             for (let i = 0; i < firstDay; i++) {
                 const emptyCell = document.createElement('div');
                 emptyCell.className = 'calendar-cell empty';
                 grid.appendChild(emptyCell);
             }
 
-            // Month days
             for (let d = 1; d <= daysInMonth; d++) {
-                const cell = document.createElement('div');
+                const dateKey = formatDateKey(year, monthIndex, d);
+                const cell = document.createElement('button');
+                cell.type = 'button';
                 cell.className = 'calendar-cell';
+                cell.dataset.date = dateKey;
+                cell.textContent = d;
+
+                const count = (actionsByDate[dateKey] || []).length;
+                if (count > 0) {
+                    cell.classList.add('has-activity');
+                    cell.title = `${count} ${count === 1 ? 'action' : 'actions'} on ${dateKey}`;
+                }
+
                 if (d === now.getDate()) {
                     cell.classList.add('today');
                 }
-                cell.textContent = d;
+
+                cell.addEventListener('click', () => selectDayCell(cell, dateKey, d));
                 grid.appendChild(cell);
             }
 
-            // Pad to complete the 35 or 42 grid cells
             const totalCells = firstDay + daysInMonth;
             const targetTotal = totalCells <= 35 ? 35 : 42;
             for (let j = totalCells; j < targetTotal; j++) {
