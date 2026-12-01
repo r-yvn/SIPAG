@@ -90,17 +90,6 @@ class ResidentRecord(models.Model):
         return f"{self.last_name}, {self.first_name} ({self.status})"
 
 
-class ParentChildRelationship(models.Model):
-    relationship_id = models.AutoField(primary_key=True)
-    parent_resident_id = models.ForeignKey(ResidentRecord, on_delete=models.RESTRICT, null=True, related_name='parent', db_column='parent_resident_id')
-    child_resident_id = models.ForeignKey(ResidentRecord, on_delete=models.RESTRICT, null=True, related_name='child', db_column='child_resident_id')
-
-    class Meta:
-        db_table = 'parent_child_relationships'
-
-    def __str__(self):
-        return f"{self.parent_resident_id.first_name} is the parent of {self.child_resident_id.first_name}"
-
 class ActivityLog(models.Model):
     ACTION_TYPES = [
         ('add_resident', 'Added Resident'),
